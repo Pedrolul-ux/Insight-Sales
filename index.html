@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insight Sales | Dashboard de Vendas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Projeto Acadêmico</p>
+        <h1>Insight Sales</h1>
+        <p class="subtitle">Dashboard de vendas com foco em clareza e boas práticas de front-end.</p>
+      </div>
+      <button id="clearFiltersBtn" class="ghost-btn" type="button">Limpar filtros</button>
+    </header>
+
+    <section class="filters" aria-label="Filtros de vendas">
+      <label>
+        Data inicial
+        <input id="startDate" type="date" />
+      </label>
+      <label>
+        Data final
+        <input id="endDate" type="date" />
+      </label>
+      <label>
+        Canal
+        <select id="channelFilter">
+          <option value="all">Todos</option>
+        </select>
+      </label>
+      <label>
+        Categoria
+        <select id="categoryFilter">
+          <option value="all">Todas</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="kpi-grid" aria-label="Indicadores principais">
+      <article class="kpi-card">
+        <p>Faturamento Total</p>
+        <strong id="kpiRevenue">R$ 0,00</strong>
+      </article>
+      <article class="kpi-card">
+        <p>Número de Pedidos</p>
+        <strong id="kpiOrders">0</strong>
+      </article>
+      <article class="kpi-card">
+        <p>Ticket Médio</p>
+        <strong id="kpiAverage">R$ 0,00</strong>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <h2>Vendas por mês</h2>
+        </div>
+        <canvas id="salesChart" aria-label="Gráfico de vendas mensais" role="img"></canvas>
+      </article>
+
+      <article class="panel table-panel">
+        <div class="panel-head">
+          <h2>Vendas recentes</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Canal</th>
+                <th>Categoria</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="recentSalesBody">
+              <tr>
+                <td colspan="5" class="table-empty">Carregando dados...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <small>Insight Sales • <span id="currentYear"></span></small>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
